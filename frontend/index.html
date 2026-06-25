@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<!--
+  The lang attribute starts as "en" but the language toggle (js/i18n.js)
+  updates it at runtime when the visitor switches to Spanish.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="meta_title">Datalks — Data Analytics Coaching</title>
+
+    <!-- Preview text when the link is shared (LinkedIn / WhatsApp). -->
+    <meta name="description" data-i18n="meta_desc"
+          content="Direct, personal coaching in data analytics — for breaking in, leveling up, or switching careers into data.">
+
+    <!--
+      "Inter": a clean, highly legible typeface that reads as professional
+      rather than flashy. preconnect tells the browser to start the Google
+      Fonts connection early so the font loads faster.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!--
+      ============================================================
+      HEADER / NAV
+      ============================================================
+      Sticky glass header. The mobile menu uses a hidden checkbox (no JS);
+      the only JS on this page is the language toggle.
+    -->
+    <header class="site-header">
+        <nav class="container nav">
+            <a href="#" class="logo">Data<span>lks</span></a>
+
+            <!--
+              NO-JS MOBILE MENU:
+              - The hidden <input type="checkbox"> stores open/closed state.
+              - The <label> (the ☰ icon) toggles that checkbox on click.
+              - CSS shows the menu when the checkbox is checked.
+            -->
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="menu-icon" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </label>
+
+            <div class="nav-links">
+                <a href="#about" data-i18n="nav_about">About</a>
+                <a href="#audiences" data-i18n="nav_audiences">Who it's for</a>
+                <a href="#how" data-i18n="nav_how">How it works</a>
+
+                <!--
+                  Language toggle. js/i18n.js fills in the label and handles
+                  the switch. It shows the OTHER language so the action is clear.
+                -->
+                <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">ES</button>
+
+                <a href="#waitlist" class="nav-cta" data-i18n="nav_cta">Join the waitlist</a>
+            </div>
+        </nav>
+    </header>
+
+    <!--
+      ============================================================
+      HERO
+      ============================================================
+      The <span class="blob"> elements are soft, blurred color shapes that
+      drift in the background. They are purely decorative and animated in CSS.
+    -->
+    <section class="hero">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+
+        <div class="container hero-content">
+            <!-- Real scarcity, not fake urgency: spots genuinely are limited. -->
+            <span class="badge" data-i18n="hero_badge">A limited number of coaching spots</span>
+
+            <!--
+              Headline is split into 3 parts so the gradient word sits in the
+              middle and still reads correctly in both languages.
+            -->
+            <h1>
+                <span data-i18n="hero_h1_pre">Move forward in </span><span class="gradient-text" data-i18n="hero_h1_em">data analytics</span><span data-i18n="hero_h1_post"> — with a coach, not a course.</span>
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="hero_sub">
+                Breaking into analytics, leveling up your skills, or switching
+                careers into data — wherever you are, I can help. One-on-one
+                coaching from someone who does this work every day.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#waitlist" class="btn btn-primary" data-i18n="hero_cta_primary">Join the waitlist</a>
+                <a href="#audiences" class="btn btn-ghost" data-i18n="hero_cta_secondary">Who it's for →</a>
+            </div>
+        </div>
+    </section>
+
+    <!--
+      ============================================================
+      ABOUT / CREDIBILITY
+      ============================================================
+    -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-head">
+                <span class="eyebrow" data-i18n="about_eyebrow">About</span>
+                <h2 data-i18n="about_h2">Who's behind Datalks</h2>
+            </div>
+
+            <div class="about-body">
+                <p data-i18n="about_p1">
+                    I'm Sebastian Minaya. I've spent 6+ years in analytics across
+                    fintech, CPG, SaaS, and e-commerce in LATAM — including P&amp;G,
+                    Yape, and JOKR — and today I manage analytics for a major global
+                    beverage company across 6+ brands and 5+ markets.
+                </p>
+                <p data-i18n="about_p2">
+                    I also teach Data Analytics and Data Science bootcamps part-time
+                    at TripleTen, where I've worked with multiple cohorts. Datalks is
+                    my own coaching effort — built on my own materials and real
+                    industry experience, run alongside my teaching, not a resale of
+                    someone else's curriculum.
+                </p>
+                <p class="about-philosophy" data-i18n="about_philosophy">
+                    You get real feedback from someone solving these problems in his
+                    own job every day — not just video lessons.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!--
+      ============================================================
+      WHO THIS IS FOR (three audiences, equal weight)
+      ============================================================
+    -->
+    <section id="audiences" class="audiences">
+        <div class="container">
+            <div class="section-head">
+                <span class="eyebrow" data-i18n="aud_eyebrow">Who it's for</span>
+                <h2 data-i18n="aud_h2">Wherever you are in this, I can help</h2>
+            </div>
+
+            <div class="cards-grid cards-grid-3">
+                <article class="card">
+                    <div class="card-icon">
+                        <!-- Icon: open door / entry -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><circle cx="13" cy="12" r="1"/></svg>
+                    </div>
+                    <h3 data-i18n="aud_1_h">Breaking in</h3>
+                    <p data-i18n="aud_1_p">
+                        No analytics background yet. You want your first role — or a
+                        real foundation to build on. We start where you are and focus
+                        on the skills that actually get you hired.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">
+                        <!-- Icon: upward steps -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h4v4H3zM10 12h4v9h-4zM17 6h4v15h-4z"/></svg>
+                    </div>
+                    <h3 data-i18n="aud_2_h">Leveling up</h3>
+                    <p data-i18n="aud_2_p">
+                        Already working in or around analytics. You want to sharpen
+                        specific skills — SQL, Power BI, GA4, pricing and commercial
+                        analytics — or get unstuck on something real you're facing now.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">
+                        <!-- Icon: crossing arrows / transition -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M21 3l-7 7M8 21H3v-5M3 21l7-7"/></svg>
+                    </div>
+                    <h3 data-i18n="aud_3_h">Transitioning</h3>
+                    <p data-i18n="aud_3_p">
+                        Coming from another career. You need to build technical skills
+                        and translate the experience you already have. I've made these
+                        moves myself across industries.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!--
+      ============================================================
+      HOW IT WORKS (lightweight — no live product yet)
+      ============================================================
+    -->
+    <section id="how" class="how">
+        <div class="container">
+            <div class="section-head">
+                <span class="eyebrow" data-i18n="how_eyebrow">How it works</span>
+                <h2 data-i18n="how_h2">Simple, direct, and personal</h2>
+            </div>
+
+            <div class="cards-grid cards-grid-3">
+                <article class="card card-step">
+                    <span class="step-num">01</span>
+                    <h3 data-i18n="how_1_h">1:1 or small-group calls</h3>
+                    <p data-i18n="how_1_p">
+                        Direct, personalized coaching calls — not pre-recorded video
+                        lessons you work through alone.
+                    </p>
+                </article>
+
+                <article class="card card-step">
+                    <span class="step-num">02</span>
+                    <h3 data-i18n="how_2_h">Your real goals</h3>
+                    <p data-i18n="how_2_p">
+                        We work on what you're actually trying to do and the real
+                        problems in front of you — not a generic syllabus.
+                    </p>
+                </article>
+
+                <article class="card card-step">
+                    <span class="step-num">03</span>
+                    <h3 data-i18n="how_3_h">Limited spots</h3>
+                    <p data-i18n="how_3_p">
+                        This is early. I'm opening a limited number of coaching spots
+                        while it gets started, so each person gets real attention.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!--
+      ============================================================
+      WAITLIST
+      ============================================================
+      The form is an embedded Tally iframe.
+
+      TO SET UP THE FORM (Sebastian):
+      1. Create a free form at https://tally.so with exactly 3 fields:
+           - Name            (short text)
+           - Email           (email)
+           - "What are you trying to achieve?" (long text)
+             placeholder: "e.g. break into analytics, get better at SQL,
+             switch careers into data..."
+      2. In Tally, set the post-submit message to something human, e.g.
+         "Thanks — I'll personally follow up."  (no fake queue numbers)
+      3. Copy the embed URL and replace the src below.
+    -->
+    <section id="waitlist" class="waitlist">
+        <div class="container">
+            <div class="section-head">
+                <span class="eyebrow" data-i18n="wl_eyebrow">Waitlist</span>
+                <h2 data-i18n="wl_h2">Join the waitlist</h2>
+                <p data-i18n="wl_p">
+                    Tell me where you are and what you're trying to do, and I'll
+                    personally follow up. I'm opening a limited number of spots.
+                </p>
+            </div>
+
+            <div class="form-card">
+                <!-- Replace this src with your own Tally embed URL. -->
+                <iframe
+                    src="https://tally.so/embed/REPLACE_WITH_YOUR_FORM_ID?hideTitle=1&dynamicHeight=1"
+                    width="100%"
+                    height="500"
+                    frameborder="0"
+                    title="Datalks waitlist">
+                </iframe>
+            </div>
+
+            <p class="form-reassure" data-i18n="wl_reassure">
+                No spam — just a personal follow-up from me.
+            </p>
+        </div>
+    </section>
+
+    <!--
+      ============================================================
+      FOOTER
+      ============================================================
+      EDIT: replace the LinkedIn URL below with your real profile, or remove
+      the link if you'd rather not include it for v1.
+    -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p data-i18n="footer_text">Datalks — data analytics coaching by Sebastian Minaya.</p>
+            <a href="https://www.linkedin.com/in/REPLACE_WITH_YOUR_HANDLE"
+               target="_blank" rel="noopener" class="footer-link">LinkedIn</a>
+        </div>
+    </footer>
+
+    <script src="js/i18n.js"></script>
+</body>
+</html>
