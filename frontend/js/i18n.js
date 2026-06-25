@@ -117,6 +117,13 @@ const I18N = {
 // Keys whose value should also flip the language-toggle button label.
 const OTHER_LABEL = { en: "ES", es: "EN" };
 
+// The waitlist form (Tally embed) has a separate version per language, so the
+// embed URL swaps along with the page copy.
+const TALLY_FORM = {
+  en: "https://tally.so/embed/XxgxG4?dynamicHeight=1",
+  es: "https://tally.so/embed/obpbOV?dynamicHeight=1",
+};
+
 /* Apply a language: update <html lang>, the title, the toggle button,
    and every element that carries a data-i18n key. */
 function applyLanguage(lang) {
@@ -141,6 +148,13 @@ function applyLanguage(lang) {
 
   const toggle = document.getElementById("lang-toggle");
   if (toggle) toggle.textContent = OTHER_LABEL[lang];
+
+  // Point the waitlist iframe at the form for the current language. We only
+  // reassign when it actually changes so we don't reload the form needlessly.
+  const form = document.getElementById("waitlist-form");
+  if (form && TALLY_FORM[lang] && form.getAttribute("src") !== TALLY_FORM[lang]) {
+    form.setAttribute("src", TALLY_FORM[lang]);
+  }
 
   // Remember the choice for next visit.
   try { localStorage.setItem("datalks_lang", lang); } catch (e) { /* private mode */ }
